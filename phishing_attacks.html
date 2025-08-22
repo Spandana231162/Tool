@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Shield</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        nav {
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px 15px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        main {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .phishing-video {
+            width: 60%;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .phishing-checker {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(21, 124, 214, 0.3);
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .phishing-checker input {
+            padding: 10px;
+            width: 90%;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .phishing-checker button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .phishing-checker button:hover {
+            background-color: #004499;
+        }
+
+        .result-message {
+            margin-top: 15px;
+            font-weight: bold;
+            color: white;
+        }
+
+ footer {
+            
+            color: white;
+            padding: 1em;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Threat Shield - Phishing Attacks</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="phishing_attacks.html">Phishing Attacks</a></li>
+        <li><a href="password.html">Password-related Issues</a></li>
+        <li><a href="Malware.html">Malware Infections</a></li>
+        <li><a href="Online.html">Online Theft and Fraud</a></li>
+        <li><a href="wifi.html">Public Wi-Fi Issues</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+</nav>
+
+<main>
+    <h2 style="color:#b5ebf9">Phishing Attacks</h2>
+    <p style="text-align: center; font-size: 20px; color: white;">Phishing is a type of scam where attackers send you emails to access your personal and banking data.</p>
+    <p style="text-align: center; font-size: 20px; color: white;">Check this video for more details about Phishing attacks.</p>
+
+    <video class="phishing-video" controls>
+        <source src="phishing video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <h2 style="color:#b5ebf9">Phishing Detection Tool</h2>
+    <p style="text-align: center; font-size: 20px; color: white;"><strong>Check whether any email or URL contains phishing content.</strong></p>
+    <div class="phishing-checker">
+        <label for="phishingInput"><strong>Enter URL or Email Content:</strong></label>
+        <input type="text" id="phishingInput" placeholder="Paste suspicious link or text here...">
+        <button id="checkPhishing">Check for Phishing</button>
+        <div id="resultMessage" class="result-message"></div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2024 Threat Shield</p>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const phishingInput = document.getElementById('phishingInput');
+        const resultMessage = document.getElementById('resultMessage');
+        const checkPhishing = document.getElementById('checkPhishing');
+
+        if (!phishingInput || !resultMessage || !checkPhishing) {
+            console.error("Error: One or more required elements (phishingInput, resultMessage, checkPhishing) are missing from the DOM.");
+            return;
+        }
+
+        const phishingPatterns = [/login/, /update/, /account/, /click here/, /suspended/, /http:\/\/|https:\/\/[^.\s]+\.[^.\s]+\.[^.\s]+/];
+
+        checkPhishing.addEventListener('click', () => {
+            const input = phishingInput.value.toLowerCase().trim();
+            resultMessage.innerHTML = ""; // Clear previous messages
+
+            if (input) {
+                const phishingDetected = phishingPatterns.some(pattern => pattern.test(input));
+                const missingDotCom = !input.includes(".com");
+
+                if (phishingDetected) {
+                    resultMessage.innerHTML += "<span style='color: red;'>Warning: This looks like a phishing attack!</span><br>";
+                }
+
+                if (missingDotCom) {
+                    resultMessage.innerHTML += "<br><span style='color: orange;'>⚠️ Caution: The link does not contain '.com', verify its authenticity!</span><br>";
+                }
+
+                if (!phishingDetected && !missingDotCom) {
+                    resultMessage.innerHTML = "<span style='color:#c4f585;'>✅ Safe: This doesn't seem to be a phishing attack. Great job staying secure! 🎉</span>";
+                }
+            } else {
+                resultMessage.textContent = "Please enter some text or URL to check.";
+                resultMessage.style.color = 'white';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

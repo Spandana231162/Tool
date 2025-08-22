@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+    <title>Threat Shield</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+       
+/* Navigation Bar Styling */
+nav {
+    
+    backdrop-filter: blur(10px); /* Blurred effect */
+    padding: 15px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+/* Navigation List */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center; /* Center align items */
+    gap: 20px; /* Space between menu items */
+}
+
+/* Navigation Items */
+nav ul li {
+    display: inline-block;
+}
+
+/* Navigation Links */
+nav ul li a {
+    color: white;
+    font-size: 16px;
+    font-weight: 500; /* Reduce font weight */
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s ease-in-out;
+}
+
+/* Underline Hover Effect */
+nav ul li a::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 3px;
+    background: #007bff;
+    transition: width 0.3s ease-in-out;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+/* Active Link Styling */
+nav ul li a.active {
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+}
+
+
+
+
+/* Make Navigation Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    nav ul li {
+        display: block;
+    }
+}
+
+        
+
+        h2 {
+            color: white;
+        }
+
+        p {
+            color: white;
+        }
+
+        section {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .cta-button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none; /* Remove underline from button text */
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        .topics {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 0;
+        }
+
+        .topic-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            width: 30%;
+            box-shadow: 0px 5px 15px rgba(21, 124, 214, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .topic-card img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .topic-card a {
+            
+            text-decoration: none;
+        }
+
+        .topic-card a:hover {
+            text-decoration: underline;
+        }
+
+        .topic-card:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-content {
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .search-bar {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+       footer {
+            color: #fff;
+            padding: 1em;
+            text-align: center;
+        }
+footer p{
+ color:white;
+}
+
+        /* Ensure no space between sections when topics are displayed */
+        #topicsSection {
+            display: none; /* Initially hidden */
+            margin: 0; /* Ensure no margin */
+            padding: 0; /* Ensure no padding */
+/* Set margin to zero to avoid space with topics */
+border-top: none;
+}
+        body {
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Threat Shield</h1>
+    </header>                                                                   
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="phishing_attacks.html">Phishing Attacks</a></li>
+            <li><a href="password.html">Password-related Issues</a></li>
+            <li><a href="Malware.html">Malware Infections</a></li>
+            <li><a href="Online.html">Online Theft and Fraud</a></li>
+            <li><a href="wifi.html">Public Wi-Fi Issues</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content">
+                <h2>Secure Your Online Presence</h2>
+            <p>Cyber threats are evolving day by day learn how to protect your data, detect risks, and stay safe online</p>
+                <p>Explore the latest threats and learn how to secure your digital world.</p> 
+                <a href="#" class="cta-button" id="exploreButton">Explore Cyber Threats Now</a>
+            </div>
+        </section>
+
+        <!-- Topics Section -->
+        <div id="topicsSection">
+            <section class="topics">
+                <div class="topic-card">
+                    <img src="phishing.png" alt="Phishing Attacks">
+                    <h3>Phishing Attacks </h3>
+                    <p>Learn how to identify and avoid phishing scams.</p>
+                    <a href="phishing_attacks.html" style="color:rgb(87, 188, 247)">Read More</a>
+                </div>
+                <div class="topic-card">
+                    <img src="password...jpg" alt="Password-related">
+                    <h3>Passwords Issues</h3>
+                    <p>Learn how to identify and avoid Passwords Issues.</p>
+                    <a href="password.html" style="color:rgb(87, 188, 247)">Read More</a>
+                </div>
+                <div class="topic-card">
+                    <img src="malware...jpg" alt="Malware Infections">
+                    <h3>Malware Infections </h3>
+                    <p>Learn how to identify and avoid Malware Infections.</p>
+                    <a href="Malware.html" style="color:rgb(87, 188, 247)">Read More</a>
+                </div>
+                <div class="topic-card">
+                    <img src="online theft.jpeg" alt="Online Theft and Fraud">
+                    <h3>Online Theft and Fraud</h3>
+                    <p>Learn how to identify and avoid Online Theft and Fraud.</p>
+                    <a href="Online.html" style="color:rgb(87, 188, 247)">Read More</a>
+                </div>
+                <div class="topic-card">
+                    <img src="wifi.jpeg" alt="Wi-Fi Security Concerns">
+                    <h3>Public Wi-Fi Issues</h3>
+                    <p>Learn how to identify and avoid Public Wi-Fi Issues.</p>
+                    <a href="wifi.html" style="color:rgb(87, 188, 247)">Read More</a>
+                </div>
+            </section>
+        </div>
+
+      <script>
+            document.getElementById('exploreButton').addEventListener('click', function(event) {
+                event.preventDefault();  // Prevent default anchor behavior
+                document.getElementById('topicsSection').style.display = 'block';  // Show the section
+                this.style.display = 'none';  // Optionally, hide the button after click
+            });
+        </script>
+
+    </main>
+    <footer>
+        <p>&copy; 2024 Threat Shield </p>
+    </footer>
+</body>
+</html>

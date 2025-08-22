@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Shield</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+body {
+    background: white;
+    color: linear-gradient(to right, #0f172a, #1e293b);
+}
+
+        header {
+            
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        
+        h2 {
+            color:#c1d7ef;
+            text-align: center;
+        }
+        
+        /* Navigation Bar Styling */
+nav {
+    
+    backdrop-filter: blur(10px); /* Blurred effect */
+    padding: 15px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+/* Navigation List */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center; /* Center align items */
+    gap: 20px; /* Space between menu items */
+}
+
+/* Navigation Items */
+nav ul li {
+    display: inline-block;
+}
+
+/* Navigation Links */
+nav ul li a {
+    color: white;
+    font-size: 16px;
+    font-weight: 500; /* Reduce font weight */
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: color 0.3s ease-in-out;
+}
+
+/* Underline Hover Effect */
+nav ul li a::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 3px;
+    background: #007bff;
+    transition: width 0.3s ease-in-out;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+/* Active Link Styling */
+nav ul li a.active {
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+}
+
+
+
+
+/* Make Navigation Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    nav ul li {
+        display: block;
+    }
+}
+
+body {
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+        main {
+            padding: 20px;
+            flex: 1; /* This allows the main content to grow and fill the space */
+        }
+
+        
+
+        ol {
+            margin-left: 20px; /* Indent the ordered list for better readability */
+        }
+
+        footer {
+            
+            color: #fff;
+            padding: 1em;
+            text-align: center;
+        }
+
+        .checker-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease-in-out;
+            text-align: center;
+        }
+        
+        .checker-box input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px; /* Space below the input */
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+        }
+        
+        .checker-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+            opacity: 1;
+        }
+        
+        .checker-box button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            background-color: #0056b3;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+        
+        .checker-box button:hover {
+            background-color: #003f87;
+        }
+        
+
+        .output {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+ .wifi-video {
+            width: 50%;  /* Set width to 50% of the parent container */
+            display: block;  /* Ensures it behaves like a block element */
+            margin: 20px auto;  /* Centers the video horizontally */
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+  
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Threat Shield - Public Wi-Fi Issues</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="phishing_attacks.html">Phishing Attacks</a></li>
+            <li><a href="password.html">Password-related Issues</a></li>
+            <li><a href="Malware.html">Malware Infections</a></li>
+            <li><a href="Online.html">Online Theft and Fraud</a></li>
+            <li><a href="wifi.html">Public Wi-Fi Issues</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="Wi-Fi Security Concerns">
+            <h2>Public Wi-Fi Issues</h2>
+            <p style="text-align: center; font-size: 20px; color: #f7f2f2;">
+        <strong>Using public Wi-Fi can expose your personal information to hackers.<br>
+        Watch the video below to learn more about Public Wi-Fi Issues .</strong></p>
+<!-- Corrected Video Code -->
+            <video class="wifi-video" controls>
+                <source src="wifi video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video><br>
+          
+
+            <h2 style="text-align: center;">Wi-Fi Security Checker:</h2> <!-- Centered heading -->
+<p style="text-align: center; font-size: 20px; color: #f5efef;">
+    <strong>Check whether your data is compromised on a public Wi-Fi network</strong>
+</p>
+<div class="checker-box" style="text-align: center;">
+    <label for="networkName"><strong>Enter any Public Wi-Fi Network Name (SSID):</strong></label><br><br>
+    <input type="text" id="networkName" placeholder="Your Wi-Fi SSID"><br><br>
+    <button onclick="checkSecurity()">Check Now</button>
+    <div id="outputMessage" style="margin-top: 10px; font-size: 14px;"></div> <!-- Moved inside checker-box -->
+</div>
+
+
+                <div class="output" id="outputMessage"></div>
+            </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Threat Shield</p>
+    </footer>
+
+    <script> 
+        function checkSecurity() {
+            const networkName = document.getElementById('networkName').value.trim();
+            const outputMessage = document.getElementById('outputMessage');
+        
+            // Predefined list of public or suspicious network patterns
+            const publicNetworkPatterns = [
+                'free', 'guest', 'open', 'coffee', 'shop', 'hotel', 'airport', 'mall', 'library', 'public'
+            ];
+        
+            if (networkName === '') {
+                outputMessage.innerHTML = '<span style="color: red; font-weight: bold;">⚠️ Please enter a Wi-Fi SSID.</span>';
+                return;
+            }
+        
+            // Check if the network name matches any public network patterns
+            const isPublic = publicNetworkPatterns.some(pattern => 
+                networkName.toLowerCase().includes(pattern)
+            );
+        
+            if (isPublic) {
+                outputMessage.innerHTML = `<span style="color: red; font-weight: bold;">⚠️ Warning: "${networkName}" might be a public network.</span><br><br>
+                <strong style="color: red;">🔒 Prevention Measures:</strong>
+                <ul style="text-align: left; color: red; font-size: 14px;">
+                    <li> Always use a trusted VPN while browsing.</li>
+                    <li> Use HTTPS websites to encrypt data transmission.</li>
+                    <li> Disable automatic Wi-Fi connections on your device.</li>
+                    <li> Enable firewall & update your device security settings.</li>
+                    <li> Use Two-Factor Authentication (2FA) for important accounts.</li>
+                    <li> If possible, use your mobile hotspot instead of public Wi-Fi.</li>
+                </ul>`;
+            } else {
+                outputMessage.innerHTML = `<span style="color: green; font-weight: bold;">✅ "${networkName}" seems secure, but always ensure it's a trusted connection.</span>`;
+            }
+        }
+        
+    </script>
+    
+    
+</body>
+</html>

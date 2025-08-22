@@ -1,0 +1,212 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threat Shield - Online Theft Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            color: white;
+        }
+        h2{
+            text-align:center;
+            color:rgb(180, 227, 253)
+
+        }
+
+        nav {
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li {
+            display: inline-block;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px 15px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        main {
+            padding: 20px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .checker-box {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(21, 124, 214, 0.3);
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .checker-box h3 {
+            color: white;
+        }
+
+        .checker-box input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .checker-box input[type="submit"] {
+            width: 30%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .checker-box input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        #outputResult {
+            margin-top: 10px;
+            font-size: 1.2em;
+        }
+
+        .malware-video {
+            width: 50%;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Threat Shield - Online Theft and Fraud</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="phishing_attacks.html">Phishing Attacks</a></li>
+            <li><a href="password.html">Password-related Issues</a></li>
+            <li><a href="malware.html">Malware Infections</a></li>
+            <li><a href="online_theft.html">Online Theft and Fraud</a></li>
+            <li><a href="wifi.html">Public Wi-Fi Issues</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Online Theft and Fraud</h2>
+        <p><strong>Learn how online theft affects you and how to protect yourself.</strong></p>
+        <video class="malware-video" controls>
+                            <source src="online theft.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <h2>Online Theft Checker</h2>
+        <div class="checker-box">
+            <h3><strong>Enter your Username or Email ID</strong></h3>
+            <form id="theftChecker" action="#" method="post">
+                <input type="text" id="inputValue" placeholder="Enter your details.." required>
+                <input type="submit" value="Check Now">
+            </form>
+            <p id="outputResult"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Threat Shield</p>
+    </footer>
+
+    <script> 
+        document.getElementById('theftChecker').addEventListener('submit', function (event) {
+            event.preventDefault();
+            const input = document.getElementById('inputValue').value.toLowerCase();
+            let output = document.getElementById('outputResult');
+            
+            if (
+                input.includes('compromised') || 
+                input.includes('suspicious') || 
+                input.includes('@example.com') || 
+                input.includes('@hackermail.com') || 
+                input.includes('@phishy.net') || 
+                input.includes('@unsafe.org') || 
+                input.includes('@leakedinfo.com') || 
+                input.includes('@databreach.net')
+            ) {
+                output.innerHTML = '<strong style="color: red;">Warning: Your data might be at risk!</strong><br><h3 style="color: red;">🔒Prevention Measures:</h3>' +
+                                   '<ul>' +
+                                   '<li>Change your password immediately.</li>' +
+                                   '<li>Enable two-factor authentication (2FA).</li>' +
+                                   '<li>Check if your email was exposed in a breach.</li>' +
+                                   '<li>Be cautious of suspicious emails.</li>' +
+                                   '<li>Use strong and unique passwords.</li>' +
+                                   '</ul>';
+                output.style.color = 'red';
+                output.style.fontWeight = 'bold';
+            } 
+            else {
+                output.textContent = 'No issues detected. Stay alert and secure!';
+                output.style.color = 'green';
+                output.style.fontWeight = 'bold';
+            }
+        });
+    </script>
+    
+</body>
+</html>

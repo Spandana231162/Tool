@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Threat Shield - Feedback</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li {
+            display: inline-block;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 10px 15px;
+            transition: color 0.3s ease-in-out;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px;
+            flex: 1;
+        }
+
+        h2 {
+            color: rgb(198, 204, 241);
+            text-align: center;
+        }
+
+        /* Common Styling for Boxes */
+        .feedback-container,
+        .chat-container {
+            background: rgba(0, 0, 0, 0.5); 
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(21, 124, 214, 0.3);
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        /* Input & Textarea Styling */
+        .feedback-container textarea,
+        .chat-container input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-top: 10px;
+            resize: vertical;
+        }
+
+        /* Placeholder Styling */
+        .feedback-container textarea::placeholder,
+        .chat-container input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Button Styling */
+        .feedback-container button,
+        .chat-container button {
+            width: 30%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .feedback-container button:hover,
+        .chat-container button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Notifications */
+        .notification,
+        .chat-notification {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        
+
+        /* Footer */
+        footer {
+            color: #fff;
+            padding: 1em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Threat Shield - Feedback</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="phishing_attacks.html">Phishing Attacks</a></li>
+            <li><a href="password.html">Password-related Issues</a></li>
+            <li><a href="Malware.html">Malware Infections</a></li>
+            <li><a href="Online.html">Online Theft and Fraud</a></li>
+            <li><a href="wifi.html">Public Wi-Fi Issues</a></li>
+            <li><a href="feedback.html" class="active">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="feedback-container">
+            <h2>Feedback</h2>
+            <form id="feedbackForm">
+                <textarea id="feedbackText" placeholder="Give Your Valuable Feedback..." required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <div id="feedbackNotification" class="notification"></div>
+        </div>
+        
+        <div class="chat-container">
+            <h2>Chat with us</h2>
+            <input type="text" id="chatInput" placeholder="Type your message..." required>
+            <button id="sendMessageButton">Send</button>
+            <div id="chatNotification" class="chat-notification"></div>
+        </div>
+    </main>
+
+    <script>
+        // Feedback form submission
+        document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const feedbackText = document.getElementById('feedbackText').value.trim();
+            if (feedbackText !== '') {
+                document.getElementById('feedbackNotification').innerText = "Your feedback has been submitted successfully.";
+                document.getElementById('feedbackNotification').style.display = "block";
+                this.reset(); // Clear the form
+            } else {
+                alert("Please enter your feedback before submitting.");
+            }
+        });
+
+        // Chat message sending
+        document.getElementById('sendMessageButton').addEventListener('click', function() {
+            const chatInput = document.getElementById('chatInput').value.trim();
+            if (chatInput !== '') {
+                document.getElementById('chatNotification').innerText = "Your message has been sent successfully.";
+                document.getElementById('chatNotification').style.display = "block";
+                document.getElementById('chatInput').value = ''; // Clear input
+            } else {
+                alert("Please enter a message before sending.");
+            }
+        });
+    </script>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Threat Shield</p>
+    </footer>
+</body>
+</html>
